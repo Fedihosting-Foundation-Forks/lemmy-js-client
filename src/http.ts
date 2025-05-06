@@ -140,6 +140,8 @@ import { HidePost } from "./types/HidePost";
 import { ListMedia } from "./types/ListMedia";
 import { ListMediaResponse } from "./types/ListMediaResponse";
 import { GetRegistrationApplication } from "./types/GetRegistrationApplication";
+import { VoteAnalyticsGivenByPersonView } from "./types/VoteAnalyticsGivenByPersonView";
+import { GetVoteAnalyticsByPerson } from "./types/GetVoteAnalyticsByPerson";
 
 enum HttpType {
   Get = "GET",
@@ -1519,6 +1521,18 @@ export class LemmyHttp {
       "/user/donation_dialog_shown",
       {},
     );
+  }
+
+  /**
+   * Get outbound vote analytics for a person.
+   *
+   * `HTTP.GET /lw/vote_analytics_given_by_person`
+   */
+  vote_analytics_by_voter(form: GetVoteAnalyticsByPerson) {
+    return this.#wrapper<
+      GetVoteAnalyticsByPerson,
+      VoteAnalyticsGivenByPersonView
+    >(HttpType.Get, "/lw/vote_analytics_given_by_person", form);
   }
 
   #buildFullUrl(endpoint: string) {

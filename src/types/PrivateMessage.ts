@@ -13,4 +13,5 @@ export interface PrivateMessage {
   updated?: string;
   ap_id: string;
   local: boolean;
+  removed: boolean;
 }

@@ -1,0 +1,94 @@
+name: Publish package to GitHub Packages
+
+on:
+  push:
+    branches:
+      - lw-0.1*
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          show-progress: "false"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm i
+
+      - name: Lint
+        run: pnpm lint
+
+  build:
+    needs:
+      - lint
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: "0"
+          show-progress: "false"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Clean install
+        run: pnpm i
+
+      - name: Setup git user
+        run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: Determine git version
+        id: git-meta
+        run: echo "git-version=$(git describe --tags)" >> "$GITHUB_OUTPUT"
+
+      - name: Patch package to add namespace
+        run: |
+          jq ".name = (\"@$GITHUB_REPO_OWNER/\" + .name | ascii_downcase) | .repository.url = \"git+https://github.com/$GITHUB_REPO\"" package.json > package.json.tmp
+          mv package.json.tmp package.json
+          git add package.json
+          git commit -m "add package scope"
+        env:
+          GITHUB_REPO_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.repository }}
+
+      - name: Publish package
+        run: |
+          npm version "$PACKAGE_VERSION"
+          pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PACKAGE_VERSION: ${{ steps.git-meta.outputs.git-version }}

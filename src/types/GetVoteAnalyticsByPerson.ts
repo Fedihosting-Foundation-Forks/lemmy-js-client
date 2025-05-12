@@ -3,7 +3,6 @@ import type { PersonId } from "./PersonId";
 
 export interface GetVoteAnalyticsByPerson {
   person_id: PersonId;
-  exclude_votes_on_self: boolean | null;
   start_time: number | null;
   end_time: number | null;
   limit: number | null;

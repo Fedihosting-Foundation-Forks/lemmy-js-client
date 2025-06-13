@@ -110,6 +110,7 @@ export { GetSiteMetadataResponse } from "./types/GetSiteMetadataResponse";
 export { GetSiteResponse } from "./types/GetSiteResponse";
 export { GetUnreadCountResponse } from "./types/GetUnreadCountResponse";
 export { GetUnreadRegistrationApplicationCountResponse } from "./types/GetUnreadRegistrationApplicationCountResponse";
+export { GetVoteAnalyticsByPerson } from "./types/GetVoteAnalyticsByPerson";
 export { HideCommunity } from "./types/HideCommunity";
 export { HidePost } from "./types/HidePost";
 export { ImageDetails } from "./types/ImageDetails";
@@ -252,10 +253,7 @@ export { TransferCommunity } from "./types/TransferCommunity";
 export { UpdateTotp } from "./types/UpdateTotp";
 export { UpdateTotpResponse } from "./types/UpdateTotpResponse";
 export { VerifyEmail } from "./types/VerifyEmail";
+export { VoteAnalyticsByCommunity } from "./types/VoteAnalyticsByCommunity";
+export { VoteAnalyticsByPerson } from "./types/VoteAnalyticsByPerson";
+export { VoteAnalyticsGivenByPersonView } from "./types/VoteAnalyticsGivenByPersonView";
 export { VoteView } from "./types/VoteView";
-export {
-  UploadImage,
-  UploadImageResponse,
-  ImageFile,
-  DeleteImage,
-} from "./other_types";

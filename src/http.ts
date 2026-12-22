@@ -46,6 +46,7 @@ import { FeaturePost } from "./types/FeaturePost";
 import { FollowCommunity } from "./types/FollowCommunity";
 import { GetCaptchaResponse } from "./types/GetCaptchaResponse";
 import { GetComment } from "./types/GetComment";
+import { GetCommentReport } from "./types/GetCommentReport";
 import { GetComments } from "./types/GetComments";
 import { GetCommentsResponse } from "./types/GetCommentsResponse";
 import { GetCommunity } from "./types/GetCommunity";
@@ -58,9 +59,11 @@ import { GetPersonDetailsResponse } from "./types/GetPersonDetailsResponse";
 import { GetPersonMentions } from "./types/GetPersonMentions";
 import { GetPersonMentionsResponse } from "./types/GetPersonMentionsResponse";
 import { GetPost } from "./types/GetPost";
+import { GetPostReport } from "./types/GetPostReport";
 import { GetPostResponse } from "./types/GetPostResponse";
 import { GetPosts } from "./types/GetPosts";
 import { GetPostsResponse } from "./types/GetPostsResponse";
+import { GetPrivateMessageReport } from "./types/GetPrivateMessageReport";
 import { GetPrivateMessages } from "./types/GetPrivateMessages";
 import { GetReplies } from "./types/GetReplies";
 import { GetRepliesResponse } from "./types/GetRepliesResponse";
@@ -765,6 +768,21 @@ export class LemmyHttp {
   }
 
   /**
+   * Get a single post report. Only a mod of the post's community or an admin
+   * can do this.
+   *
+   * `HTTP.GET /post/report`
+   */
+  getPostReport(form: GetPostReport, options?: RequestOptions) {
+    return this.#wrapper<GetPostReport, PostReportResponse>(
+      HttpType.Get,
+      "/post/report",
+      form,
+      options,
+    );
+  }
+
+  /**
    * Resolve a post report. Only a mod can do this.
    *
    * `HTTP.PUT /post/report/resolve`
@@ -978,6 +996,21 @@ export class LemmyHttp {
   }
 
   /**
+   * Get a single comment report. Only a mod of the comment's community or an
+   * admin can do this.
+   *
+   * `HTTP.GET /comment/report`
+   */
+  getCommentReport(form: GetCommentReport, options?: RequestOptions) {
+    return this.#wrapper<GetCommentReport, CommentReportResponse>(
+      HttpType.Get,
+      "/comment/report",
+      form,
+      options,
+    );
+  }
+
+  /**
    * Resolve a comment report. Only a mod can do this.
    *
    * `HTTP.PUT /comment/report/resolve`
@@ -1091,6 +1124,23 @@ export class LemmyHttp {
       CreatePrivateMessageReport,
       PrivateMessageReportResponse
     >(HttpType.Post, "/private_message/report", form, options);
+  }
+
+  /**
+   * Get a single private message report. Only an admin can do this.
+   *
+   * `HTTP.GET /private_message/report`
+   */
+  getPrivateMessageReport(
+    form: GetPrivateMessageReport,
+    options?: RequestOptions,
+  ) {
+    return this.#wrapper<GetPrivateMessageReport, PrivateMessageReportResponse>(
+      HttpType.Get,
+      "/private_message/report",
+      form,
+      options,
+    );
   }
 
   /**
